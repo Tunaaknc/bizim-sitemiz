@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seni Seviyorum</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #1a0008;
+            color: #ffb3c6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden; /* Dışarı taşan kalpleri gizler */
+            position: relative;
+        }
+        
+        .container {
+            text-align: center;
+            z-index: 10; /* Yazıların kalplerin üstünde kalmasını sağlar */
+            position: relative;
+            padding: 20px;
+            background: rgba(26, 0, 8, 0.6); /* Yazıların arkasına hafif koyuluk */
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 0, 64, 0.2);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px #ff0040;
+        }
+
+        .heart {
+            color: #ff0040;
+            font-size: 6rem;
+            animation: heartbeat 1.2s infinite;
+            margin: 30px 0;
+            cursor: pointer;
+            transition: text-shadow 0.3s;
+            display: inline-block;
+        }
+
+        .heart:hover {
+            text-shadow: 0 0 30px #ff0040;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.3); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.3); }
+            60% { transform: scale(1); }
+        }
+
+        .message {
+            font-size: 1.3rem;
+            margin: 20px auto;
+            max-width: 600px;
+            line-height: 1.8;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+            background: rgba(255, 0, 64, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .timer {
+            background: rgba(255, 0, 64, 0.15);
+            padding: 20px 40px;
+            border-radius: 15px;
+            border: 1px solid #ff0040;
+            box-shadow: 0 0 20px rgba(255, 0, 64, 0.3);
+            margin-top: 30px;
+            font-size: 1.2rem;
+        }
+
+        .timer span {
+            font-weight: bold;
+            color: #fff;
+            font-size: 1.8rem;
+            margin: 0 5px;
+        }
+
+        .hint {
+            font-size: 0.9rem;
+            color: #ff6680;
+            margin-top: -10px;
+            opacity: 0.7;
+        }
+
+        /* Uçuşan kalpler için CSS */
+        .floating-heart {
+            position: absolute;
+            color: #ff0040;
+            bottom: -10vh;
+            animation: floatUp linear forwards;
+            z-index: 1;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Seni Çok Seviyorum!</h1>
+        <div class="heart" onclick="showMessage()">❤️</div>
+        <p class="hint">(Kalbe tıkla)</p>
+        
+        <div class="timer" id="timer">
+            Seninle geçen harika zaman:<br><br>
+            <span id="days">0</span> Gün 
+            <span id="hours">0</span> Saat 
+            <span id="minutes">0</span> Dakika 
+            <span id="seconds">0</span> Saniye
+        </div>
+
+        <div class="message" id="secretMessage">
+            18 Şubat 2023'ten beri hayatıma kattığın her güzellik için teşekkür ederim. Birlikte daha nice güzel günlerimiz olsun. İyi ki varsın karım benim yerimmm seni! <br><br> ❤️
+        </div>
+    </div>
+
+    <script>
+        // Tarih 18 Şubat 2023 olarak ayarlandı
+        // JavaScript'te aylar 0'dan başlar (0=Ocak, 1=Şubat)
+        const startDate = new Date(2023, 1, 18, 0, 0, 0).getTime(); 
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const difference = now - startDate;
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = hours;
+            document.getElementById("minutes").innerText = minutes;
+            document.getElementById("seconds").innerText = seconds;
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer(); // Sayfa yüklendiğinde sayacı hemen başlatır
+
+        function showMessage() {
+            document.getElementById("secretMessage").style.opacity = 1;
+            document.querySelector(".hint").style.opacity = 0;
+        }
+
+        // Arka planda uçuşan kalpler oluşturan fonksiyon
+        function createFloatingHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("floating-heart");
+            heart.innerHTML = "❤️";
+            
+            // Rastgele bir yatay konum (ekranın %0 ile %100'ü arası)
+            heart.style.left = Math.random() * 100 + "vw";
+            
+            // Rastgele bir animasyon süresi (4 saniye ile 9 saniye arası)
+            heart.style.animationDuration = Math.random() * 5 + 4 + "s";
+            
+            // Rastgele bir boyut (10px ile 30px arası)
+            heart.style.fontSize = Math.random() * 20 + 10 + "px";
+            
+            document.body.appendChild(heart);
+            
+            // Animasyon bittiğinde kalbi DOM'dan temizle
+            setTimeout(() => {
+                heart.remove();
+            }, 9000);
+        }
+
+        // Her 300 milisaniyede bir yeni bir kalp oluştur
+        setInterval(createFloatingHeart, 300);
+    </script>
+</body>
+</html>
